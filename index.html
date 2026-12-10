@@ -3,18 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K12 IPTV</title>
+<title>K12 IPTV – Player para celular e Android TV</title>
+<meta name="description" content="K12 IPTV: player de listas M3U e Xtream Codes para celular e Android TV. TV ao vivo, filmes e séries separados, várias listas e favoritos.">
+<meta property="og:title" content="K12 IPTV – Player para celular e Android TV">
+<meta property="og:description" content="Baixe o K12 IPTV: TV ao vivo, filmes e séries organizados, para celular e Android TV.">
+<meta property="og:image" content="img/tela-tv.png">
+<meta name="theme-color" content="#0B1020">
+<link rel="icon" href="icone.png">
 <style>
-  body { font-family: system-ui, sans-serif; background:#0F1115; color:#F1F3F7; max-width: 760px; margin: 0 auto; padding: 48px 20px; line-height: 1.6; }
-  a { color:#3D8BFD; } img { width:96px; border-radius:20px; }
+  :root {
+    --bg: #0B1020; --bg2: #111A33; --surface: #16203A; --stroke: #26355E;
+    --text: #F1F4FA; --dim: #93A0BC; --blue: #2F6BFF; --purple: #7B4DFF;
+    --live: linear-gradient(135deg, #2F6BFF, #7B4DFF);
+    --movie: linear-gradient(135deg, #FF6A3D, #FF2E7E);
+    --series: linear-gradient(135deg, #12B886, #0EA5E9);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #2a2470 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 10%, #13306e 0%, transparent 55%), var(--bg);
+    color: var(--text); line-height: 1.55; min-height: 100vh;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; text-decoration: none; }
+  .logo img { width: 36px; height: 36px; border-radius: 10px; }
+  .logo span { color: #6CA8FF; }
+  nav a { color: var(--dim); text-decoration: none; margin-left: 20px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 40px 0 60px; }
+  .tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(108,168,255,.12);
+         color: #9cc2ff; font-size: 13px; font-weight: 600; border: 1px solid rgba(108,168,255,.25); }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.1; margin: 16px 0; letter-spacing: -0.02em; }
+  h1 em { font-style: normal; background: var(--live); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--dim); font-size: 18px; max-width: 520px; }
+
+  .download { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 16px;
+         background: var(--live); color: #fff; font-weight: 700; font-size: 18px; text-decoration: none;
+         box-shadow: 0 10px 30px rgba(79, 77, 255, .35); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(79, 77, 255, .5); }
+  .btn svg { width: 26px; height: 26px; }
+  .btn small { display: block; font-weight: 500; font-size: 12px; opacity: .85; }
+  .meta { color: var(--dim); font-size: 14px; }
+
+  .shots { position: relative; }
+  .shots .tv { width: 100%; border-radius: 18px; border: 1px solid var(--stroke); box-shadow: 0 30px 60px rgba(0,0,0,.5); display: block; }
+  .shots .phone { position: absolute; width: 30%; right: -4%; bottom: -12%; border-radius: 22px;
+                  border: 4px solid #1b2440; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+
+  section { padding: 50px 0; }
+  h2 { font-size: 30px; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .sub { color: var(--dim); margin-bottom: 28px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { border-radius: 20px; padding: 24px; color: #fff; min-height: 150px; }
+  .card h3 { font-size: 20px; margin: 10px 0 6px; }
+  .card p { opacity: .9; font-size: 15px; }
+  .card .ic { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.2);
+              display: grid; place-items: center; font-size: 22px; }
+  .c-live { background: var(--live); } .c-movie { background: var(--movie); } .c-series { background: var(--series); }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .feat { background: var(--surface); border: 1px solid var(--stroke); border-radius: 16px; padding: 18px; }
+  .feat b { display: block; margin-bottom: 4px; }
+  .feat span { color: var(--dim); font-size: 14px; }
+
+  .gallery { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+  .gallery img { width: 100%; border-radius: 16px; border: 1px solid var(--stroke); display: block; }
+  .gallery .col { display: grid; gap: 16px; }
+
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .step { background: var(--surface); border: 1px solid var(--stroke); border-radius: 20px; padding: 24px; }
+  .step h3 { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .step ol { padding-left: 20px; color: var(--dim); }
+  .step li { margin: 6px 0; }
+  .step li b { color: var(--text); }
+  code { background: #0d1530; border: 1px solid var(--stroke); padding: 2px 7px; border-radius: 6px; color: #9cc2ff; font-size: 14px; word-break: break-all; }
+
+  .notice { background: rgba(255,176,32,.08); border: 1px solid rgba(255,176,32,.3); color: #ffd58a;
+            border-radius: 14px; padding: 14px 18px; font-size: 14px; margin-top: 18px; }
+
+  footer { border-top: 1px solid var(--stroke); margin-top: 40px; padding: 28px 0 40px; color: var(--dim); font-size: 14px;
+           display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: #9cc2ff; text-decoration: none; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 10px; }
+    .shots { margin: 10px 0 40px; }
+    .cards, .features, .steps, .gallery { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
 </style>
 </head>
 <body>
-<img src="icone.png" alt="Ícone do K12 IPTV">
-<h1>K12 IPTV</h1>
-<p>Player de listas M3U/M3U8 e Xtream Codes para celular e Android TV.
-O aplicativo não inclui nenhum canal ou conteúdo: o usuário adiciona a própria lista.</p>
-<p><a href="privacidade.html">Política de Privacidade</a></p>
-<p>Contato: <a href="mailto:pixtvhomesite@gmail.com">pixtvhomesite@gmail.com</a></p>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><img src="icone.png" alt="">K12 <span>IPTV</span></a>
+    <nav>
+      <a href="#recursos">Recursos</a>
+      <a href="#instalar">Como instalar</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="tag">Android • Celular e Android TV</span>
+      <h1>Sua TV, filmes e séries <em>organizados</em> do jeito certo.</h1>
+      <p class="lead">Player leve para listas M3U e Xtream Codes. TV ao vivo, filmes e séries separados,
+        várias listas e controle remoto na TV.</p>
+      <div class="download">
+        <a class="btn" href="k12iptv.apk" download="K12IPTV.apk">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span>Baixar para Android<small>APK • versão <span id="ver">2.0</span> • 1,9 MB</small></span>
+        </a>
+        <span class="meta">Grátis • Sem anúncios • Android 7 ou superior</span>
+      </div>
+    </div>
+    <div class="shots">
+      <img class="tv" src="img/tela-tv.png" alt="Tela inicial do K12 IPTV na TV">
+      <img class="phone" src="img/tela-celular.png" alt="K12 IPTV no celular">
+    </div>
+  </div>
+
+  <section id="recursos">
+    <h2>Tudo no seu lugar</h2>
+    <p class="sub">Nada de lista misturada: cada tipo de conteúdo tem a sua seção, com categorias e busca.</p>
+    <div class="cards">
+      <div class="card c-live"><div class="ic">📺</div><h3>TV ao Vivo</h3><p>Categorias, troca de canal com ▲▼ e número do canal no controle.</p></div>
+      <div class="card c-movie"><div class="ic">🎬</div><h3>Filmes</h3><p>Capas, nota e ano. Continue de onde parou.</p></div>
+      <div class="card c-series"><div class="ic">🍿</div><h3>Séries</h3><p>Temporadas e episódios, com o próximo episódio automático.</p></div>
+    </div>
+    <div class="features">
+      <div class="feat"><b>Várias listas</b><span>Adicione, edite e troque de lista em um toque.</span></div>
+      <div class="feat"><b>Xtream Codes e M3U</b><span>Login com servidor, usuário e senha, ou link da lista.</span></div>
+      <div class="feat"><b>Favoritos</b><span>Segure o dedo (ou o OK) para favoritar canais, filmes e séries.</span></div>
+      <div class="feat"><b>Vencimento à vista</b><span>Veja quando a sua lista vence e quantas telas ela tem.</span></div>
+      <div class="feat"><b>Feito para a TV</b><span>Navegação completa pelo controle remoto.</span></div>
+      <div class="feat"><b>Privado</b><span>Sem cadastro e sem rastreamento. Seus dados ficam no aparelho.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Veja por dentro</h2>
+    <p class="sub">Imagens com conteúdo de demonstração.</p>
+    <div class="gallery">
+      <img src="img/tela-tv.png" alt="Tela inicial">
+      <div class="col"><img src="img/tela-serie.png" alt="Página de série com temporadas"></div>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <h2>Como instalar</h2>
+    <p class="sub">Leva menos de um minuto.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>📱 No celular</h3>
+        <ol>
+          <li>Toque em <b>Baixar para Android</b> nesta página.</li>
+          <li>Abra o arquivo <b>K12IPTV.apk</b> quando o download terminar.</li>
+          <li>Se aparecer o aviso, toque em <b>Configurações</b> e ative <b>Permitir desta fonte</b>.</li>
+          <li>Toque em <b>Instalar</b>. Se o Play Protect avisar, toque em <b>Instalar mesmo assim</b>.</li>
+        </ol>
+      </div>
+      <div class="step">
+        <h3>📺 Na Android TV / TV Box</h3>
+        <ol>
+          <li>Instale o app <b>Downloader</b> pela Play Store da TV.</li>
+          <li>Abra o Downloader e digite o endereço: <code id="apkurl">este-site/k12iptv.apk</code></li>
+          <li>Permita que o Downloader instale apps quando a TV pedir.</li>
+          <li>Toque em <b>Instalar</b> e depois em <b>Abrir</b>.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="notice">⚠️ O K12 IPTV é apenas um player: ele <b>não fornece nem vende canais, filmes ou séries</b>.
+      Use a lista do seu provedor autorizado.</div>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> K12 IPTV</span>
+    <span><a href="privacidade.html">Política de Privacidade</a> • <a href="mailto:pixtvhomesite@gmail.com">pixtvhomesite@gmail.com</a></span>
+  </footer>
+</div>
+<script>
+  // Mostra o endereço real do APK (funciona em qualquer domínio: Netlify, GitHub Pages ou domínio próprio)
+  // No Netlify existe o link curto /baixar (mais fácil de digitar no controle da TV)
+  var u = /github\.io$/.test(location.hostname) || location.protocol === 'file:'
+    ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'k12iptv.apk'
+    : location.origin + '/baixar';
+  document.getElementById('apkurl').textContent = u.replace(/^https?:\/\//, '');
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>

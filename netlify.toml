@@ -1,0 +1,10 @@
+# Site estático: o Netlify publica os arquivos desta pasta como estão (sem etapa de build)
+[build]
+  publish = "."
+  command = ""
+
+# Link curto: seusite.netlify.app/baixar -> APK
+[[redirects]]
+  from = "/baixar"
+  to = "/k12iptv.apk"
+  status = 200
