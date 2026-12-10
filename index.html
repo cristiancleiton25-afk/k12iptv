@@ -93,10 +93,30 @@
            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   footer a { color: #9cc2ff; text-decoration: none; }
 
+
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: n; }
+  .how div { background: var(--surface); border: 1px solid var(--stroke); border-radius: 20px; padding: 22px; position: relative; }
+  .how div::before { counter-increment: n; content: counter(n); position: absolute; top: -14px; left: 20px; width: 34px; height: 34px;
+       border-radius: 50%; background: var(--live); display: grid; place-items: center; font-weight: 800; color: #fff; }
+  .how h3 { margin: 10px 0 6px; font-size: 18px; } .how p { color: var(--dim); font-size: 15px; }
+  .devices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .dev { background: var(--surface); border: 1px solid var(--stroke); border-radius: 16px; padding: 16px; text-align: center; }
+  .dev .e { font-size: 28px; } .dev b { display: block; margin-top: 6px; } .dev span { color: var(--dim); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chips span { padding: 6px 12px; border-radius: 999px; background: #0d1530; border: 1px solid var(--stroke); font-size: 13px; color: #c8d6f5; }
+  .fmt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .fmt div { background: var(--surface); border: 1px solid var(--stroke); border-radius: 18px; padding: 18px; }
+  .fmt small { color: var(--dim); font-weight: 700; letter-spacing: .06em; font-size: 12px; }
+  .legal { background: linear-gradient(135deg, rgba(47,107,255,.12), rgba(123,77,255,.12)); border: 1px solid rgba(108,168,255,.3);
+           border-radius: 22px; padding: 26px; }
+  .legal ul { margin: 12px 0 0 20px; color: var(--dim); } .legal li { margin: 6px 0; }
+  .legal h2 { font-size: 24px; }
+
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; padding-top: 10px; }
     .shots { margin: 10px 0 40px; }
-    .cards, .features, .steps, .gallery { grid-template-columns: 1fr; }
+    .cards, .features, .steps, .gallery, .how, .fmt { grid-template-columns: 1fr; }
+    .devices { grid-template-columns: 1fr 1fr; }
     nav { display: none; }
   }
 </style>
@@ -106,6 +126,7 @@
   <header>
     <a class="logo" href="#"><img src="icone.png" alt="">K12 <span>IPTV</span></a>
     <nav>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#recursos">Recursos</a>
       <a href="#instalar">Como instalar</a>
       <a href="privacidade.html">Privacidade</a>
@@ -121,7 +142,7 @@
       <div class="download">
         <a class="btn" href="k12iptv.apk" download="K12IPTV.apk">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-          <span>Baixar para Android<small>APK • versão <span id="ver">2.0</span> • 1,9 MB</small></span>
+          <span>Baixar para Android<small>APK • versão <span id="ver">2.1</span> • <span id="size">2 MB</span></small></span>
         </a>
         <span class="meta">Grátis • Sem anúncios • Android 7 ou superior</span>
       </div>
@@ -131,6 +152,17 @@
       <img class="phone" src="img/tela-celular.png" alt="K12 IPTV no celular">
     </div>
   </div>
+
+
+  <section id="como-funciona">
+    <h2>Como funciona</h2>
+    <p class="sub">Três passos e você já está assistindo.</p>
+    <div class="how">
+      <div><h3>Baixe o app</h3><p>Instale o K12 IPTV no celular, na Android TV ou na TV Box. É o mesmo app em todos.</p></div>
+      <div><h3>Adicione sua lista</h3><p>Entre com o login Xtream Codes (servidor, usuário e senha) ou cole o link M3U do seu provedor.</p></div>
+      <div><h3>Assista do seu jeito</h3><p>Canais, filmes e séries aparecem separados e com categorias. Favorite e continue de onde parou.</p></div>
+    </div>
+  </section>
 
   <section id="recursos">
     <h2>Tudo no seu lugar</h2>
@@ -147,6 +179,28 @@
       <div class="feat"><b>Vencimento à vista</b><span>Veja quando a sua lista vence e quantas telas ela tem.</span></div>
       <div class="feat"><b>Feito para a TV</b><span>Navegação completa pelo controle remoto.</span></div>
       <div class="feat"><b>Privado</b><span>Sem cadastro e sem rastreamento. Seus dados ficam no aparelho.</span></div>
+    </div>
+  </section>
+
+
+  <section id="onde">
+    <h2>Onde funciona</h2>
+    <p class="sub">Um único APK para todos os aparelhos Android.</p>
+    <div class="devices">
+      <div class="dev"><div class="e">📱</div><b>Celular</b><span>Android 7 ou superior</span></div>
+      <div class="dev"><div class="e">📺</div><b>Android TV</b><span>Smart TVs com Android / Google TV</span></div>
+      <div class="dev"><div class="e">📦</div><b>TV Box</b><span>Instale pelo app Downloader</span></div>
+      <div class="dev"><div class="e">🔥</div><b>Fire TV Stick</b><span>Instale pelo app Downloader</span></div>
+    </div>
+  </section>
+
+  <section id="formatos">
+    <h2>Formatos compatíveis</h2>
+    <p class="sub">Se o seu provedor entrega, o K12 provavelmente toca.</p>
+    <div class="fmt">
+      <div><small>LISTAS</small><div class="chips"><span>Xtream Codes</span><span>M3U</span><span>M3U8</span><span>Arquivo local</span></div></div>
+      <div><small>AO VIVO</small><div class="chips"><span>HLS (m3u8)</span><span>MPEG-TS (.ts)</span><span>Troca automática .ts ↔ HLS</span></div></div>
+      <div><small>FILMES E SÉRIES</small><div class="chips"><span>MP4</span><span>MKV</span><span>AVI</span><span>MOV</span><span>WebM</span></div></div>
     </div>
   </section>
 
@@ -182,8 +236,20 @@
         </ol>
       </div>
     </div>
-    <div class="notice">⚠️ O K12 IPTV é apenas um player: ele <b>não fornece nem vende canais, filmes ou séries</b>.
-      Use a lista do seu provedor autorizado.</div>
+
+  </section>
+
+
+  <section>
+    <div class="legal">
+      <h2>🛡️ Só o player. O conteúdo é com você.</h2>
+      <ul>
+        <li>O K12 IPTV <b>não vem com nenhum canal, filme ou série</b>, e nós não vendemos, hospedamos nem indicamos listas.</li>
+        <li>Ele apenas reproduz a lista que você adicionar, como qualquer player de vídeo.</li>
+        <li>Use listas do seu <b>provedor autorizado</b> ou conteúdo próprio. Quem adiciona a lista é responsável por ela.</li>
+        <li>Não apoiamos pirataria. Usos legítimos incluem: TV corporativa, hotéis, igrejas, escolas, eventos e canais próprios.</li>
+      </ul>
+    </div>
   </section>
 
   <footer>
@@ -199,6 +265,11 @@
     : location.origin + '/baixar';
   document.getElementById('apkurl').textContent = u.replace(/^https?:\/\//, '');
   document.getElementById('year').textContent = new Date().getFullYear();
+  // Versão e tamanho vêm do version.json (atualizados a cada nova versão do app)
+  fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+    if (v.versionName) document.getElementById('ver').textContent = v.versionName;
+    if (v.sizeMB) document.getElementById('size').textContent = v.sizeMB.toString().replace('.', ',') + ' MB';
+  }).catch(function () {});
 </script>
 </body>
 </html>
